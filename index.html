@@ -173,25 +173,25 @@ const C=[
  {id:'dryer',t:'ph',nt:1,ph:'dryer_bx',x:336,y:448,w:60,h:60,lab:[335,507,'middle',['Air dryer']],n:'Air dryer',
   w1:'Located between the air compressor and the supply tank. It removes moisture and oil from the air before the air enters the supply tank, so valves do not corrode or freeze in winter.',
   c:'At cut-out, the collected moisture is expelled with a burst of air. The air tanks must still be drained regularly.'},
- {id:'wet',cp:'drain',t:'tank',x:450,y:450,w:100,h:44,f:'#1565C0',fc:'#fff',tx:['Wet tank'],lab:[438,526,'middle',['Supply (wet) tank']],n:'Supply (wet) tank',
+ {id:'wet',cp:'drain',t:'tank',v:1,x:430,y:660,w:46,h:150,f:'#1565C0',fc:'#fff',tx:['Wet tank'],lab:[430,764,'middle',['Supply','(wet) tank']],n:'Supply (wet) tank',
   w1:'The first air tank the air enters. It collects most of the moisture and oil that drops out of the air, so it is also called the wet tank.',
   c:'Drain it first, using the drain valve at the bottom of the tank. Open it fully until all air and moisture are out.'},
- {id:'sv',t:'ph',nt:1,ph:'sv_v',cp:'sv',x:450,y:408,w:14,h:42,lab:[440,400,'end',['Safety valve']],n:'Safety valve',
+ {id:'sv',t:'ph',nt:1,ph:'sv_v',cp:'sv',x:440,y:564,w:14,h:42,lab:[454,562,'start',['Safety','valve']],n:'Safety valve',
   w1:'Protects the system from too much pressure. If the governor fails to cut out the compressor, the safety valve opens and releases the excess air.',
   c:'Safety valves normally open at 1035 kPa (150 psi). A safety valve releasing air means the system needs immediate repair.'},
- {id:'cv1',t:'ph',ph:'cv',x:530,y:395,w:20,h:17,lab:[530,379,'middle',['Check valve']],n:'One-way check valve (primary)',
+ {id:'cv1',t:'ph',ph:'cv',x:495,y:615,w:20,h:17,lab:[495,642,'middle',['Check valve']],n:'One-way check valve (primary)',
   w1:'Lets air flow from the supply tank into the primary tank and prevents it from flowing back. If the supply tank or the secondary circuit loses air, the primary tank keeps its air.',
   c:'Test: drain the supply tank. The primary gauge must not drop.'},
- {id:'cv2',t:'ph',ph:'cv',x:530,y:505,w:20,h:17,lab:[545,540,'middle',['Check valve']],n:'One-way check valve (secondary)',
+ {id:'cv2',t:'ph',ph:'cv',x:600,y:770,w:20,h:17,lab:[600,756,'middle',['Check valve']],n:'One-way check valve (secondary)',
   w1:'Lets air flow from the supply tank into the secondary tank and prevents it from flowing back. If the supply tank or the primary circuit loses air, the secondary tank keeps its air.',
   c:'Test: drain the supply tank. The secondary gauge must not drop.'},
- {id:'pri',t:'tank',x:615,y:395,w:100,h:44,f:'#2E7D32',fc:'#fff',tx:['Primary'],n:'Primary tank',
+ {id:'pri',t:'tank',v:1,x:560,y:660,w:46,h:150,f:'#2E7D32',fc:'#fff',tx:['Primary'],n:'Primary tank',
   w1:'One of the two dual-service (dry) tanks. On most tractors, the primary circuit operates the drive axle brakes. It supplies the primary half of the foot valve and the relay valve.',
   c:'Drain daily. Watch the primary needle on the air pressure gauge.'},
- {id:'sec',t:'tank',x:615,y:505,w:100,h:44,f:'#C62828',fc:'#fff',tx:['Secondary'],n:'Secondary tank',
+ {id:'sec',t:'tank',v:1,x:670,y:660,w:46,h:150,f:'#C62828',fc:'#fff',tx:['Secondary'],n:'Secondary tank',
   w1:'The other dual-service (dry) tank. On most tractors, the secondary circuit operates the steer axle brakes. It supplies the secondary half of the foot valve.',
   c:'Drain daily. Watch the secondary needle on the air pressure gauge.'},
- {id:'tw1',t:'ph',ph:'tw',x:680,y:450,w:32,h:26,n:'Two-way check valve (dash supply)',
+ {id:'tw1',t:'ph',ph:'tw',x:615,y:690,w:32,h:26,n:'Two-way check valve (dash supply)',
   w1:'Receives air from both the primary and secondary tanks, and delivers air from the side with the higher pressure to the dash control valves. If one circuit loses air, the control valves still have a supply.',
   c:'Two inlets, one outlet. Air from the higher-pressure side passes through.'},
  {id:'gauge',t:'gauge',x:190,y:150,lab:[190,190,'middle',['Air gauges +','low-air warning']],n:'Air pressure gauges and low air-pressure warning device',
@@ -262,18 +262,18 @@ const C=[
 /* ---------- air lines ---------- */
 const L=[
  {id:'s1',k:'sup',p:[[[244,462],[313,462]]]},
- {id:'s2',k:'sup',p:[[[362,450],[400,450]]]},
- {id:'gs',k:'sig',p:[[[488,432],[488,386],[232,386]]]},
- {id:'s3',k:'sup',p:[[[500,450],[512,450],[512,395],[520,395]]]},
- {id:'s4',k:'sup',p:[[[512,450],[512,505],[520,505]]]},
- {id:'p1',k:'pri',p:[[[540,395],[565,395]]]},
- {id:'q1',k:'sec',p:[[[540,505],[565,505]]]},
- {id:'p2',k:'pri',p:[[[595,373],[595,350],[285,350],[285,277]]]},
- {id:'q2',k:'sec',p:[[[595,527],[595,610],[372,610],[372,300],[315,300],[315,277]]]},
- {id:'p3',k:'pri',p:[[[665,395],[745,395]]]},
- {id:'p4',k:'pri',p:[[[680,395],[680,438]]]},
- {id:'q4',k:'sec',p:[[[665,505],[680,505],[680,462]]]},
- {id:'d1',k:'park',p:[[[692,450],[697,450],[697,200],[290,200],[290,165]]]},
+ {id:'s2',k:'sup',p:[[[362,450],[385,450],[385,660],[407,660]]]},
+ {id:'gs',k:'sig',p:[[[422,588],[422,386],[232,386]]]},
+ {id:'s3',k:'sup',p:[[[453,615],[485,615]]]},
+ {id:'s4',k:'sup',p:[[[453,720],[490,720],[490,770],[590,770]]]},
+ {id:'p1',k:'pri',p:[[[505,615],[537,615]]]},
+ {id:'q1',k:'sec',p:[[[610,770],[655,770],[655,735]]]},
+ {id:'p2',k:'pri',p:[[[550,585],[550,350],[285,350],[285,277]]]},
+ {id:'q2',k:'sec',p:[[[685,735],[685,795],[372,795],[372,300],[315,300],[315,277]]]},
+ {id:'p3',k:'pri',p:[[[570,585],[570,395],[745,395]]]},
+ {id:'p4',k:'pri',p:[[[583,690],[599,690]]]},
+ {id:'q4',k:'sec',p:[[[647,690],[631,690]]]},
+ {id:'d1',k:'park',p:[[[615,677],[615,570],[700,570],[700,200],[290,200],[290,165]]]},
  {id:'d2',k:'park',p:[[[380,200],[380,170]]]},
  {id:'d3',k:'park',p:[[[470,200],[470,169]]]},
  {id:'a1a',k:'ctlP',p:[[[338,250],[470,250]]]},
@@ -332,6 +332,7 @@ const base=el('g',{});
 el('rect',{x:40,y:40,width:905,height:800,rx:26,class:'ch'},base);
 el('rect',{x:990,y:40,width:675,height:800,rx:18,class:'ch'},base);
 el('rect',{x:160,y:46,width:360,height:244,rx:12,class:'zone'},base);
+el('rect',{x:395,y:520,width:310,height:292,rx:12,class:'zone'},base);tx(base,400,830,'Air tanks: under the driver seat','cap','start');
 tx(base,60,72,'Tractor','big','start');tx(base,1010,72,'Trailer','big','start');
 tx(base,60,96,'◀ Front','cap','start');tx(base,170,66,'In the cab','cap','start');
 // real tires, top view: single on steer, duals on drives and trailer
@@ -365,7 +366,7 @@ L.forEach(o=>{
 });
 lineG.querySelectorAll('polyline').forEach(p=>{p.style.fill='none';p.style.strokeLinejoin='round';p.style.strokeLinecap='round'});
 // junction dots
-[[512,450,'s3'],[680,395,'p4'],[680,505,'q4'],[735,422,'a2'],[825,422,'a2'],[715,500,'k2'],[805,500,'k2'],[380,200,'d2'],[470,200,'d3'],[470,250,'t1'],[200,255,'t2'],[1310,530,'u3'],[1570,530,'u3'],[1290,380,'v2'],[1550,380,'v2']].forEach(([x,y,id])=>el('circle',{cx:x,cy:y,r:4.5,fill:'#14243d'},document.getElementById('l-'+id)));
+[[735,422,'a2'],[825,422,'a2'],[715,500,'k2'],[805,500,'k2'],[380,200,'d2'],[470,200,'d3'],[470,250,'t1'],[200,255,'t2'],[1310,620,'u3'],[1570,620,'u3'],[1290,560,'v2'],[1550,560,'v2'],[1430,560,'v2']].forEach(([x,y,id])=>el('circle',{cx:x,cy:y,r:4.5,fill:'#14243d'},document.getElementById('l-'+id)));
 
 // parts
 const partG=el('g',{});
