@@ -179,12 +179,12 @@ const C=[
  {id:'sv',t:'ph',nt:1,ph:'sv_v',cp:'sv',x:440,y:564,w:14,h:42,lab:[454,562,'start',['Safety','valve']],n:'Safety valve',
   w1:'Protects the system from too much pressure. If the governor fails to cut out the compressor, the safety valve opens and releases the excess air.',
   c:'Safety valves normally open at 1035 kPa (150 psi). A safety valve releasing air means the system needs immediate repair.'},
- {id:'cv1',t:'ph',ph:'cv',x:495,y:615,w:20,h:17,lab:[495,642,'middle',['Check valve']],n:'One-way check valve (primary)',
-  w1:'Lets air flow from the supply tank into the primary tank and prevents it from flowing back. If the supply tank or the secondary circuit loses air, the primary tank keeps its air.',
-  c:'Test: drain the supply tank. The primary gauge must not drop.'},
- {id:'cv2',t:'ph',ph:'cv',x:600,y:770,w:20,h:17,lab:[600,756,'middle',['Check valve']],n:'One-way check valve (secondary)',
-  w1:'Lets air flow from the supply tank into the secondary tank and prevents it from flowing back. If the supply tank or the primary circuit loses air, the secondary tank keeps its air.',
-  c:'Test: drain the supply tank. The secondary gauge must not drop.'},
+ {id:'cv1',t:'ph',ph:'cv',x:495,y:615,w:20,h:17,lab:[495,642,'middle',['Check valve']],grp:'cv',al:'One-way check valve, primary tank',n:'One-way check valves (primary and secondary)',
+  w1:'There are two one-way check valves, one for each dry tank. Each one lets air flow from the supply (wet) tank into its tank and stops it from flowing back. Each valve works on its own: if the supply tank or one circuit loses air, the other tank keeps its air.',
+  c:'Test: drain the supply tank. The primary and secondary gauges must not drop.'},
+ {id:'cv2',t:'ph',ph:'cv',x:600,y:770,w:20,h:17,lab:[600,756,'middle',['Check valve']],grp:'cv',al:'One-way check valve, secondary tank',n:'One-way check valves (primary and secondary)',
+  w1:'There are two one-way check valves, one for each dry tank. Each one lets air flow from the supply (wet) tank into its tank and stops it from flowing back. Each valve works on its own: if the supply tank or one circuit loses air, the other tank keeps its air.',
+  c:'Test: drain the supply tank. The primary and secondary gauges must not drop.'},
  {id:'pri',t:'tank',v:1,x:560,y:660,w:46,h:150,f:'#2E7D32',fc:'#fff',tx:['Primary'],n:'Primary tank',
   w1:'One of the two dual-service (dry) tanks. On most tractors, the primary circuit operates the drive axle brakes. It supplies the primary half of the foot valve and the relay valve.',
   c:'Drain daily. Watch the primary needle on the air pressure gauge.'},
@@ -384,7 +384,7 @@ function cham(g,x,y,dir,single){
  el('rect',{x:sx-4,y:top?y-18:y-2,width:8,height:20,rx:3,fill:'#7d8899',stroke:'#132b4b','stroke-width':1.5},g);
 }
 C.forEach(o=>{
- const g=el('g',{class:'cp',id:'c-'+o.id,tabindex:0,role:'button','aria-label':o.n},partG);
+ const g=el('g',{class:'cp',id:'c-'+o.id,tabindex:0,role:'button','aria-label':o.al||o.n},partG);
  const sh=a=>{a.class='sh';return a};
  if(o.t==='box'){el('rect',sh({x:o.x-o.w/2,y:o.y-o.h/2,width:o.w,height:o.h,rx:6,fill:'#fff',stroke:'#1B3A63','stroke-width':2}),g);
   const n=o.tx.length;o.tx.forEach((s,i)=>{const t=tx(g,o.x,o.y+(i-(n-1)/2)*14,s);if(o.w<70)t.style.fontSize='12.5px'})}
@@ -458,8 +458,9 @@ function go(i){
 }
 function pick(id){
  const o=C.find(c=>c.id===id);clear();svg.classList.add('focus');svg.classList.remove('brk');
- const ls=L.filter(l=>l.p.some(p=>p.some(([x,y])=>near(o,x,y)))).map(l=>l.id);
- mark([id],ls);$('c-'+id).classList.add('sel');
+ const G=o.grp?C.filter(c=>c.grp===o.grp):[o];
+ const ls=L.filter(l=>l.p.some(p=>p.some(([x,y])=>G.some(g=>near(g,x,y))))).map(l=>l.id);
+ mark(G.map(g=>g.id),ls);G.forEach(g=>$('c-'+g.id).classList.add('sel'));
  const pf=o.cp||o.ph;$('phr')&&($('phr').style.display='none');$('ph').style.display=pf?'block':'none';if(pf){$('ph').src=PH[pf];$('ph').alt='Photo: '+o.n}
  $('kk').textContent='Part';$('tt').textContent=o.n;$('tx').textContent=o.w1;$('ck').hidden=false;$('ck').textContent=o.c;
  chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',false));
@@ -478,7 +479,7 @@ document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.
 const LG=[['sup','Supply air: wet tank, trailer tanks, trailer service'],['pri','Primary circuit (green): drive axles'],['sec','Secondary circuit (red): steer axle'],['ctlP','Application air from foot valve, primary half'],['ctlS','Application air from foot valve, secondary half'],['trl','Service line to trailer (blue glad hand)'],['park','Spring brake circuit and supply (emergency) line (red glad hand)'],['sig','Governor signal line']];
 const ST={sup:['#1565C0',6,''],pri:['#2E7D32',6,''],sec:['#C62828',6,''],ctlP:['#2E7D32',4.5,'11 7'],ctlS:['#C62828',4.5,'11 7'],trl:['#1565C0',4.5,'15 5 3 5'],park:['#C62828',6,'0.1 9'],sig:['#5d6879',2.5,'4 4']};
 $('leg').innerHTML=LG.map(([k,t])=>{const [c,w,d]=ST[k];return `<li><svg viewBox="0 0 62 14" aria-hidden="true" style="background:#fff;border-radius:4px"><line x1="5" y1="7" x2="57" y2="7" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}" stroke-linecap="round"/></svg><span>${t}</span></li>`}).join('');
-$('parts').innerHTML=C.map(o=>`<button type="button" data-id="${o.id}">${o.n.replace(/ \(.*\)$/,'')}</button>`).join('');
+$('parts').innerHTML=C.filter((o,i)=>!o.grp||C.findIndex(c=>c.grp===o.grp)===i).map(o=>`<button type="button" data-id="${o.id}">${o.n.replace(/ \(.*\)$/,'')}</button>`).join('');
 $('parts').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick(b.dataset.id);document.querySelector('.board').scrollIntoView({behavior:'smooth',block:'nearest'})}});
 go(0);
 }
