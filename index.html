@@ -236,16 +236,16 @@ const C=[
  {id:'ghR',cp:'gh_red',gp:'red',t:'gh',gc:'#D7262E',pts:[[958,350],[1000,350]],lab:[994,380,'middle',['Supply (red)']],n:'Glad hand, supply or emergency line (red)',
   w1:'Trailer coupler for the supply (emergency) line. It carries air that fills the trailer air tanks and keeps the trailer spring brakes released.',
   c:'If this line loses pressure, the trailer spring brakes apply.'},
- {id:'tsbv',t:'ph',ph:'sbv',x:1430,y:530,w:50,h:44,lab:[1460,558,'start',['Spring brake','valve']],n:'Trailer spring brake valve',
+ {id:'tsbv',t:'ph',ph:'sbv',x:1200,y:450,w:50,h:44,lab:[1200,392,'middle',['Spring brake','valve']],n:'Trailer spring brake valve',
   w1:'One spring brake valve serves the whole trailer. Supply line air enters here first. It delivers air to all four spring brake chambers to release the spring brakes, then fills the trailer air tanks.',
   c:'If supply line pressure is lost, it exhausts the spring brake chambers and the trailer spring brakes apply.'},
- {id:'ttankA',t:'tank',x:1180,y:450,w:100,h:44,f:'#1565C0',fc:'#fff',tx:['Air tank 1'],n:'Trailer air tank 1',
+ {id:'ttankA',t:'tank',v:1,x:1370,y:450,w:46,h:150,f:'#1565C0',fc:'#fff',tx:['Air tank 1'],n:'Trailer air tank 1',
   w1:'The trailer has two air tanks connected together. They store air for the trailer service brakes and are filled through the trailer spring brake valve.',
   c:'Drain both trailer air tanks daily.'},
- {id:'ttankB',t:'tank',x:1430,y:450,w:100,h:44,f:'#1565C0',fc:'#fff',tx:['Air tank 2'],n:'Trailer air tank 2',
+ {id:'ttankB',t:'tank',v:1,x:1490,y:450,w:46,h:150,f:'#1565C0',fc:'#fff',tx:['Air tank 2'],n:'Trailer air tank 2',
   w1:'Connected to air tank 1. It supplies the trailer relay valve, which delivers the air to all four service brake chambers.',
   c:'Drain both trailer air tanks daily.'},
- {id:'trel',t:'ph',ph:'relay',x:1430,y:380,w:50,h:44,lab:[1460,362,'start',['Relay valve']],n:'Trailer relay valve',
+ {id:'trel',t:'ph',ph:'relay',x:1430,y:450,w:50,h:44,lab:[1442,356,'start',['Relay valve']],n:'Trailer relay valve',
   w1:'One relay valve serves the whole trailer. It receives application pressure from the service line and delivers air from the trailer air tanks to all four service brake chambers. When the pedal is released, it exhausts them.',
   c:'Works the same way as the relay valve on the tractor drive axles.'},
  {id:'chS',t:'chs',cp:'svc',pts:[[110,215],[110,685]],lab:[134,690,'start',['Steer brake chamber']],n:'Steer axle brake chambers (service)',
@@ -294,13 +294,13 @@ const L=[
  {id:'r2',k:'park',p:[[[932,350],[948,350]]]},
  {id:'hb',k:'trl',p:[[[966,310],[992,310]]]},
  {id:'hr',k:'park',p:[[[966,350],[992,350]]]},
- {id:'u1',k:'park',p:[[[1020,350],[1060,350],[1060,600],[1430,600],[1430,550]]]},
- {id:'u2',k:'sup',p:[[[1415,508],[1415,472]]]},
- {id:'u5',k:'sup',p:[[[1380,450],[1230,450]]]},
- {id:'u3',k:'park',p:[[[1405,530],[1310,530],[1310,227]],[[1310,530],[1310,673]],[[1455,530],[1570,530],[1570,227]],[[1570,530],[1570,673]]]},
- {id:'u4',k:'sup',p:[[[1430,428],[1430,402]]]},
- {id:'v1',k:'trl',p:[[[1020,310],[1430,310],[1430,358]]]},
- {id:'v2',k:'sup',p:[[[1405,380],[1290,380],[1290,227]],[[1290,380],[1290,673]],[[1455,380],[1550,380],[1550,227]],[[1550,380],[1550,673]]]}
+ {id:'u1',k:'park',p:[[[1020,350],[1060,350],[1060,450],[1175,450]]]},
+ {id:'u2',k:'sup',p:[[[1225,450],[1347,450]]]},
+ {id:'u5',k:'sup',p:[[[1393,400],[1467,400]]]},
+ {id:'u3',k:'park',p:[[[1200,472],[1200,620],[1310,620],[1310,227]],[[1310,620],[1310,673]],[[1310,620],[1570,620],[1570,227]],[[1570,620],[1570,673]]]},
+ {id:'u4',k:'sup',p:[[[1467,450],[1455,450]]]},
+ {id:'v1',k:'trl',p:[[[1020,310],[1430,310],[1430,428]]]},
+ {id:'v2',k:'sup',p:[[[1430,472],[1430,560],[1290,560],[1290,227]],[[1290,560],[1290,673]],[[1430,560],[1550,560],[1550,227]],[[1550,560],[1550,673]]]}
 ];
 
 /* ---------- steps ---------- */
@@ -387,9 +387,10 @@ C.forEach(o=>{
  const sh=a=>{a.class='sh';return a};
  if(o.t==='box'){el('rect',sh({x:o.x-o.w/2,y:o.y-o.h/2,width:o.w,height:o.h,rx:6,fill:'#fff',stroke:'#1B3A63','stroke-width':2}),g);
   const n=o.tx.length;o.tx.forEach((s,i)=>{const t=tx(g,o.x,o.y+(i-(n-1)/2)*14,s);if(o.w<70)t.style.fontSize='12.5px'})}
- if(o.t==='tank'){el('rect',sh({x:o.x-o.w/2,y:o.y-o.h/2,width:o.w,height:o.h,rx:o.h/2,fill:o.f,stroke:'#132b4b','stroke-width':2}),g);
-  el('line',{x1:o.x-o.w/2+16,y1:o.y-o.h/2+8,x2:o.x+o.w/2-16,y2:o.y-o.h/2+8,stroke:'#fff','stroke-opacity':.35,'stroke-width':3,'stroke-linecap':'round'},g);
-  const t=tx(g,o.x,o.y+2,o.tx[0]);t.style.fill=o.fc;t.style.fontSize='15px';
+ if(o.t==='tank'){el('rect',sh({x:o.x-o.w/2,y:o.y-o.h/2,width:o.w,height:o.h,rx:Math.min(o.w,o.h)/2,fill:o.f,stroke:'#132b4b','stroke-width':2}),g);
+  if(o.v)el('line',{x1:o.x-o.w/2+8,y1:o.y-o.h/2+16,x2:o.x-o.w/2+8,y2:o.y+o.h/2-16,stroke:'#fff','stroke-opacity':.35,'stroke-width':3,'stroke-linecap':'round'},g);
+  else el('line',{x1:o.x-o.w/2+16,y1:o.y-o.h/2+8,x2:o.x+o.w/2-16,y2:o.y-o.h/2+8,stroke:'#fff','stroke-opacity':.35,'stroke-width':3,'stroke-linecap':'round'},g);
+  const t=tx(g,o.x,o.y+2,o.tx[0]);t.style.fill=o.fc;t.style.fontSize='15px';if(o.v)t.setAttribute('transform','rotate(-90 '+o.x+' '+o.y+')');
   el('polygon',{points:pts([[o.x-6,o.y+o.h/2],[o.x+6,o.y+o.h/2],[o.x,o.y+o.h/2+10]]),fill:'#132b4b'},g)}
  if(o.t==='ph'){el('rect',sh({x:o.x-o.w/2-2,y:o.y-o.h/2-2,width:o.w+4,height:o.h+4,rx:6,fill:o.nt?'transparent':'#fff',stroke:o.nt?'transparent':'#fff','stroke-width':1}),g);el('image',{href:PH[o.ph],x:o.x-o.w/2,y:o.y-o.h/2,width:o.w,height:o.h,preserveAspectRatio:'xMidYMid meet'},g)}
  if(o.t==='sv'){el('rect',sh({x:o.x-8,y:o.y-6,width:16,height:12,rx:2,fill:'#fff',stroke:'#1B3A63','stroke-width':2}),g);el('line',{x1:o.x,y1:o.y-6,x2:o.x,y2:o.y-12,stroke:'#1B3A63','stroke-width':2},g)}
