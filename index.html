@@ -247,10 +247,10 @@ const C=[
  {id:'chS',t:'chs',cp:'svc',pts:[[110,215],[110,685]],lab:[134,690,'start',['Service brake chamber']],n:'Steer axle brake chambers (service)',
   w1:'This is where the air does its work. Application pressure pushes the diaphragm, which moves the pushrod. The pushrod turns the slack adjuster and S-cam, which forces the brake shoes against the brake drum.',
   c:'Check pushrod stroke and slack adjusters during the pre-trip inspection.'},
- {id:'chD',t:'chd',cp:'spr',pts:[[725,215,1],[815,215,1],[725,685,1],[815,685,1]],n:'Drive axle spring brake chambers',
+ {id:'chD',t:'chd',cp:'spr',pts:[[725,215,1],[815,215,1],[725,685,1],[815,685,1]],lab:[852,676,'start',['Spring brake','chamber']],n:'Drive axle spring brake chambers',
   w1:'Two chambers in one: a service brake chamber, with a spring brake chamber behind it. Air pressure keeps the powerful spring compressed. When the air is exhausted, the spring applies the brakes.',
   c:'Never disassemble a spring brake chamber. The spring can cause serious injury.'},
- {id:'chT',t:'chd',cp:'spr',pts:[[1300,215],[1560,215],[1300,685],[1560,685]],n:'Trailer spring brake chambers',
+ {id:'chT',t:'chd',cp:'spr',pts:[[1300,215],[1560,215],[1300,685],[1560,685]],lab:[1430,690,'middle',['Spring brake chamber']],n:'Trailer spring brake chambers',
   w1:'The same as the drive axle chambers. The service brake chamber gets air from the trailer relay valve, and the spring brake chamber gets air from the trailer spring brake valve.',
   c:'Air does its work here: pushrod, slack adjuster, S-cam, brake shoes, brake drum.'}
 ];
@@ -351,7 +351,7 @@ function tire(cx,y0,h){
  [[x,n===1?129:130],[x,n===1?771:770]].forEach(([hx,hy])=>el('rect',{x:hx-7,y:hy-4,width:14,height:8,rx:2,fill:'#8b95a5'},base));
 });
 
-tx(base,60,822,'Steer axle: single tires, service brakes','cap','start');tx(base,770,822,'Drive axles: dual tires, spring brakes','cap','middle');tx(base,1430,822,'Trailer axles: dual tires, spring brakes','cap','middle');
+tx(base,60,822,'Steer axle','cap','start');tx(base,770,822,'Drive axles','cap','middle');tx(base,1430,822,'Trailer axles','cap','middle');
 
 // lines
 const lineG=el('g',{});
